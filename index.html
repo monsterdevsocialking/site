@@ -27,11 +27,47 @@
 @media(max-width:900px){.hero{grid-template-columns:1fr .95fr}.hero-copy{padding-left:var(--gutter)}.hero h1{font-size:clamp(52px,8vw,80px)}.intro{grid-template-columns:.3fr 1fr;gap:25px}.intro-aside{grid-column:2;padding-top:0;max-width:430px}.interlude-grid{grid-template-columns:.25fr 1fr}.interlude-aside{grid-column:2;max-width:380px}.project-feature{grid-template-columns:1fr .75fr}.contact-layout{gap:6%}}
 @media(max-width:680px){.site-head{height:70px}.head-cta{display:none}.menu-btn{display:block}.main-nav{display:none;position:absolute;left:0;right:0;top:69px;padding:24px var(--gutter) 28px;background:white;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:20px}.main-nav.open{display:flex}.hero{display:flex;flex-direction:column;min-height:0}.hero-copy{padding:75px var(--gutter) 55px}.hero h1{font-size:clamp(57px,15vw,86px);margin:30px 0 20px}.hero-image{height:430px;min-height:0;margin:0 14px 14px}.hero-footnote{left:var(--gutter);bottom:22px}.hero-index{right:30px;bottom:30px}.intro{padding:80px 0;grid-template-columns:1fr;gap:22px}.intro-aside{grid-column:auto;padding:0;max-width:390px}.intro-title{font-size:clamp(38px,10vw,56px)}.material-inner{justify-content:flex-start;overflow:auto;padding-bottom:4px}.material-item{white-space:nowrap}.section-top{align-items:flex-start;flex-direction:column;margin-bottom:30px}.section-intro{max-width:370px}.project-feature,.project-pair{grid-template-columns:1fr;gap:25px}.project-photo{height:430px}.project-story{padding:0}.project-pair .project-story{order:0;padding:0}.project-pair .project-photo{height:380px}.interlude-grid{grid-template-columns:1fr;gap:22px}.interlude-aside{grid-column:auto}.comparison-head{grid-template-columns:1fr;gap:18px}.compare-frame{height:410px}.method-head{grid-template-columns:1fr;gap:18px}.steps{grid-template-columns:1fr 1fr;row-gap:35px}.step{padding-right:16px}.contact-layout{grid-template-columns:1fr;gap:55px}.contact-title h2{font-size:clamp(52px,13vw,74px)}.budget-form{grid-template-columns:1fr;gap:22px}.field.full,.form-bottom{grid-column:auto}.form-bottom{align-items:flex-start;flex-direction:column}.footer-inner{align-items:flex-start;flex-direction:column}.footer{padding:35px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal,.reveal-left{opacity:1;transform:none}}
+
+/* MARCEPOL — banner editorial, navegação após a entrada e galeria expansível */
+:root{--wood:#59320F;--clay:#8C7764;--deep:#592E15;--silver:#A6A6A6;--black:#0D0D0D}
+.hero-fullbleed{position:relative;height:100svh;min-height:650px;max-height:1040px;overflow:hidden;background:#211a15;color:#fff;isolation:isolate}
+.hero-parallax-media{position:absolute;inset:-9% 0;z-index:-2;will-change:transform}.hero-parallax-media img{width:100%;height:100%;object-fit:cover;object-position:center 52%;transform:scale(1.045)}
+.hero-fullbleed-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(13,13,13,.78),rgba(13,13,13,.48) 48%,rgba(13,13,13,.08)),linear-gradient(0deg,rgba(13,13,13,.38),transparent 52%)}
+.hero-fullbleed-content{height:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding-top:clamp(65px,9vw,125px);padding-bottom:clamp(95px,12vw,150px)}
+.hero-overline{display:flex;align-items:center;gap:14px;font-size:9px;letter-spacing:.23em;font-weight:700;color:#f1e9e1}.hero-overline i{display:block;width:34px;height:1px;background:#b58c68}
+.hero-fullbleed h1{font:600 clamp(68px,10.5vw,146px)/.87 Manrope,sans-serif;letter-spacing:-.095em;margin:34px 0 25px;max-width:1100px;color:#fff}.hero-fullbleed h1 em{font-family:"Playfair Display",serif;font-weight:500;color:#c4a17e}
+.hero-fullbleed-content>p{font-size:clamp(14px,1.3vw,17px);line-height:1.7;color:#eee5dc;margin:0 0 36px;max-width:430px}
+.hero-cta{display:inline-flex;align-items:center;gap:35px;border:1px solid #ffffffc7;padding:18px 22px;color:#fff;font-size:9px;font-weight:700;letter-spacing:.13em;transition:background .25s,border-color .25s,color .25s}.hero-cta:hover{background:#fff;border-color:#fff;color:#171513}.hero-cta span{font-size:17px;color:#c4a17e}
+.hero-side-note{position:absolute;right:34px;top:50%;writing-mode:vertical-rl;transform:translateY(-50%);font-size:8px;letter-spacing:.22em;color:#fff9}
+.hero-scroll-note{position:absolute;bottom:34px;left:max(var(--gutter),calc((100vw - var(--max))/2));display:flex;align-items:center;gap:13px;font-size:8px;letter-spacing:.2em;color:#fff}.hero-scroll-note span{height:44px;width:1px;background:#b58c68}
+.site-head{position:sticky;top:0;height:82px;background:rgba(255,255,255,.95);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);z-index:50;border-bottom:1px solid #e8e5e1}.site-head .wordmark-symbol{background:var(--wood);color:white;border-color:var(--wood)}
+.craft-gallery{padding:clamp(90px,11vw,145px) 0;background:#171513;color:#fff;overflow:hidden}
+.craft-gallery-head{display:grid;grid-template-columns:1fr .42fr;gap:10%;align-items:end;margin-bottom:42px;will-change:transform,opacity}.craft-gallery-head .micro{color:#b99b7d}
+.craft-gallery-head h2{font:600 clamp(42px,5.8vw,78px)/.95 Manrope,sans-serif;letter-spacing:-.085em;margin:18px 0 0}.craft-gallery-head h2 em{font-family:"Playfair Display",serif;color:#c4a17e;font-weight:500}
+.craft-gallery-head p{font-size:12px;line-height:1.9;color:#b9b2aa;margin:0 0 5px;max-width:330px}
+.craft-accordion{display:flex;gap:9px;height:clamp(350px,43vw,570px);perspective:1200px}
+.craft-panel{position:relative;display:block;flex:1 1 0;min-width:0;overflow:hidden;padding:0;border:0;border-radius:1px;background:#332b24;cursor:pointer;transform-origin:center;transition:flex-grow .75s cubic-bezier(.2,.75,.2,1)}
+.craft-panel.is-active{flex-grow:3.4}.craft-panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(65%);transform:scale(1.08);transition:filter .8s,transform 1s cubic-bezier(.2,.7,.2,1)}.craft-panel.is-active img{filter:grayscale(0%);transform:scale(1)}
+.craft-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.03) 20%,rgba(0,0,0,.76) 100%)}
+.craft-label{position:absolute;left:20px;right:14px;bottom:23px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;color:white;text-align:left}.craft-label i{width:27px;height:2px;background:#bd9872;transition:width .45s}.craft-panel.is-active .craft-label i{width:52px}
+.craft-label b{font:700 13px Manrope,sans-serif;letter-spacing:.01em;white-space:normal}.craft-label small{font-size:8px;letter-spacing:.17em;color:#e0d4c8;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}.craft-panel.is-active .craft-label small{opacity:1;transform:none}
+.craft-gallery-foot{display:flex;justify-content:space-between;gap:20px;padding-top:17px;margin-top:17px;border-top:1px solid #ffffff30;color:#aaa096;font-size:8px;letter-spacing:.16em}
+.scroll-slide{opacity:0;transform:translate3d(0,-75px,0);transition:opacity .18s linear}
+@media(max-width:760px){.hero-fullbleed{min-height:650px;height:92svh}.hero-fullbleed h1{font-size:clamp(60px,12vw,98px)}.hero-side-note{right:14px;font-size:7px}.hero-scroll-note{left:20px;bottom:22px}.site-head{height:72px}.craft-gallery-head{grid-template-columns:1fr;gap:18px}.craft-gallery-head p{max-width:430px}.craft-accordion{height:clamp(390px,115vw,520px);gap:6px}.craft-panel.is-active{flex-grow:3.8}.craft-label{left:10px;bottom:15px}.craft-label b{font-size:10px}.craft-label small{font-size:7px}.craft-gallery-foot{font-size:7px}}
+@media(max-width:480px){.hero-fullbleed h1{font-size:clamp(54px,13vw,75px)}.hero-cta{padding:16px 15px;gap:20px}.craft-accordion{height:430px}.craft-label b{writing-mode:vertical-rl;transform:rotate(180deg);font-size:9px}.craft-panel.is-active .craft-label b{writing-mode:horizontal-tb;transform:none}.craft-label small{display:none}}
+@media(prefers-reduced-motion:reduce){.craft-panel,.craft-panel img,.craft-label small,.scroll-slide{transition:none!important}.scroll-slide{opacity:1;transform:none}}
+
 </style>
 </head>
 <body>
 <div class="topline"></div>
-<header class="site-head">
+
+<main>
+<section class="hero-fullbleed" id="inicio" aria-label="MARCEPOL Marcenaria">
+ <div class="hero-parallax-media" data-parallax="hero"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2200&q=90" alt="Interior contemporâneo com mobiliário de madeira e desenho minimalista"></div><div class="hero-fullbleed-shade"></div>
+ <div class="hero-fullbleed-content shell"><span class="hero-overline">MARCEPOL MARCENARIA <i></i> ANGOLA</span><h1>Móveis feitos<br>para <em>pertencer.</em></h1><p>Mobiliário planejado que transforma espaços em lugares com identidade.</p><a class="hero-cta" href="https://wa.me/244935647910?text=Olá%2C%20gostaria%20de%20falar%20sobre%20um%20projecto%20de%20móveis%20planejados.">CONSTRUA O SEU PROJECTO <span>↗</span></a></div>
+ <div class="hero-side-note">MÓVEIS PLANEJADOS · MARCENARIA</div><div class="hero-scroll-note"><span></span> DESCUBRA A MARCEPOL</div>
+</section><header class="site-head">
  <div class="shell head-inner">
   <a class="wordmark" href="#inicio" aria-label="MARCEPOL, início"><span class="wordmark-symbol">M.</span><span>MARCEPOL<small>MARCENARIA</small></span></a>
   <nav class="main-nav" id="mainNav" aria-label="Navegação principal"><a href="#atelier">A marcenaria</a><a href="#pecas">Ambientes</a><a href="#processo">Processo</a><a href="#contacto">Contacto</a></nav>
@@ -39,23 +75,20 @@
   <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span></button>
  </div>
 </header>
-<main>
-<section class="hero" id="inicio">
- <div class="hero-copy">
-  <div class="hero-kicker micro">MARCEPOL / MARCENARIA DE AUTOR</div>
-  <h1>O espaço<br>ganha forma.<br><em>À sua medida.</em></h1>
-  <p class="hero-description">Desenhamos e produzimos mobiliário que respeita a arquitectura, aproveita cada centímetro e traduz a personalidade de quem vive o espaço.</p>
-  <a class="hero-link" href="#pecas">EXPLORAR AMBIENTES <b>↘</b></a>
-  <div class="hero-footnote micro">DESENHO · MATÉRIA · PRECISÃO</div>
- </div>
- <div class="hero-image"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=90" alt="Sala contemporânea com mobiliário em madeira e tons naturais"><div class="hero-image-caption"><span>01 — INTERIORES SOB MEDIDA</span><strong>Uma ideia, desenhada para durar.</strong></div><div class="hero-image-index micro">ANGOLA / 2026</div></div>
- <div class="hero-index micro">01 — 05</div>
-</section>
 <section class="intro shell" id="atelier">
  <div class="intro-index micro">A MARCENARIA<br>01 / FILOSOFIA</div>
  <h2 class="intro-title reveal">Não fazemos apenas móveis. Damos <em>intenção</em> aos espaços onde a vida acontece.</h2>
  <div class="intro-aside reveal"><p>Cada projecto começa por ouvir, medir e compreender. Depois, matéria, proporção e função encontram o seu lugar numa solução pensada para si — sem fórmulas prontas.</p><b>FEITO PARA O SEU ESPAÇO. PENSADO PARA SI.</b></div>
 </section>
+<section class="craft-gallery" id="ambientes" aria-label="Ambientes com móveis planejados"><div class="shell">
+ <div class="craft-gallery-head scroll-slide" data-scroll-slide><div><span class="micro">02 / AMBIENTES</span><h2>Uma solução.<br><em>Muitas formas de viver.</em></h2></div><p>Escolha um ambiente e descubra como o desenho à medida pode mudar a forma de usar cada espaço.</p></div>
+ <div class="craft-accordion" data-craft-gallery>
+ <button class="craft-panel is-active" type="button" aria-pressed="true"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1100&q=88" alt="Cozinha com mobiliário planejado"><span class="craft-shade"></span><span class="craft-label"><i></i><b>COZINHAS</b><small>01 / FUNCIONALIDADE</small></span></button>
+ <button class="craft-panel" type="button" aria-pressed="false"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1100&q=88" alt="Quarto com roupeiro e mobiliário contemporâneo"><span class="craft-shade"></span><span class="craft-label"><i></i><b>QUARTOS & ROUPEIROS</b><small>02 / ORGANIZAÇÃO</small></span></button>
+ <button class="craft-panel" type="button" aria-pressed="false"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1100&q=88" alt="Sala com mobiliário integrado"><span class="craft-shade"></span><span class="craft-label"><i></i><b>SALAS</b><small>03 / IDENTIDADE</small></span></button>
+ <button class="craft-panel" type="button" aria-pressed="false"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1100&q=88" alt="Escritório com mobiliário integrado"><span class="craft-shade"></span><span class="craft-label"><i></i><b>ESCRITÓRIOS</b><small>04 / PRECISÃO</small></span></button>
+ </div><div class="craft-gallery-foot"><span>MARCEPOL / MOBILIÁRIO À MEDIDA</span><span>SELECCIONE UM AMBIENTE ↗</span></div>
+</div></section>
 <div class="material-band"><div class="shell material-inner"><div class="material-item micro"><i class="material-dot"></i> MADEIRA</div><div class="material-item micro"><i class="material-dot"></i> TEXTURAS</div><div class="material-item micro"><i class="material-dot"></i> PROPORÇÃO</div><div class="material-item micro"><i class="material-dot"></i> ACABAMENTO</div></div></div>
 <section class="projects shell" id="pecas">
  <div class="section-top"><div><div class="section-number micro">02 / AMBIENTES</div><h2>Peças que pertencem<br><em>ao lugar.</em></h2></div><p class="section-intro">Cada divisão pede uma resposta diferente. Trabalhamos a partir da arquitectura e da rotina de quem vai usar cada ambiente.</p></div>
@@ -137,6 +170,22 @@
    }),{threshold:.12});
    document.querySelectorAll('.reveal,.reveal-left').forEach(el=>observer.observe(el));
  }
+
+ // Galeria expansível de ambientes: selecciona por toque, foco ou passagem do rato.
+ document.querySelectorAll('[data-craft-gallery]').forEach(gallery=>{
+  const panels=[...gallery.querySelectorAll('.craft-panel')];
+  const activate=index=>panels.forEach((panel,i)=>{const active=i===index;panel.classList.toggle('is-active',active);panel.setAttribute('aria-pressed',String(active));});
+  panels.forEach((panel,index)=>{
+   panel.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover) and (min-width:761px)').matches)activate(index)});
+   panel.addEventListener('focus',()=>activate(index));panel.addEventListener('click',()=>activate(index));
+   panel.addEventListener('keydown',event=>{if(!['ArrowRight','ArrowLeft'].includes(event.key))return;event.preventDefault();const next=(index+(event.key==='ArrowRight'?1:panels.length-1))%panels.length;activate(next);panels[next].focus();});
+  });
+ });
+ // O cabeçalho da galeria desce progressivamente enquanto a secção entra no ecrã.
+ const slides=[...document.querySelectorAll('[data-scroll-slide]')];let slideFrame=false;
+ const updateSlides=()=>{slides.forEach(el=>{const rect=el.getBoundingClientRect(),vh=window.innerHeight;const progress=Math.max(0,Math.min(1,(vh-rect.top)/(vh*.78)));if(!reduced){el.style.transform='translate3d(0,'+(-75*(1-progress)).toFixed(1)+'px,0)';el.style.opacity=String(Math.min(1,progress*1.5));}});slideFrame=false;};
+ const onSlideScroll=()=>{if(!slideFrame){requestAnimationFrame(updateSlides);slideFrame=true;}};
+ window.addEventListener('scroll',onSlideScroll,{passive:true});window.addEventListener('resize',onSlideScroll,{passive:true});updateSlides();
 })();
 </script>
 </body>
