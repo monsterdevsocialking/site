@@ -68,7 +68,7 @@
   <div><div class="project-photo"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1300&q=88" alt="Quarto sereno com armários e mobiliário em madeira" loading="lazy"></div><div class="project-meta"><span>02 / QUARTOS E CLOSETS</span><span>ARRUMAÇÃO À MEDIDA</span></div></div>
  </article>
  <article class="project-feature" style="margin-top:clamp(75px,10vw,130px)">
-  <div><div class="project-photo"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1500&q=88" alt="Sala com mobiliário integrado e painel contemporâneo" loading="lazy"></div><div class="project-meta"><span>03 / SALAS E PAINÉIS</span><span>CONTINUIDADE VISUAL</span></div></div>
+  <div><div class="project-photo"><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1500&q=88" alt="Sala com mobiliário integrado e painel contemporâneo" loading="lazy"></div><div class="project-meta"><span>03 / SALAS E PAINÉIS</span><span>CONTINUIDADE VISUAL</span></div></div>
   <div class="project-story reveal"><div class="micro">UM AMBIENTE COESO</div><h3>Salas desenhadas para serem vividas.</h3><p>Painéis, estantes e móveis de apoio que integram tecnologia, arrumação e conforto sem sobrecarregar o ambiente.</p><a class="text-link" href="https://wa.me/244935647910?text=Olá%2C%20gostaria%20de%20falar%20sobre%20móveis%20para%20sala.">DESENHAR A SUA SALA <span>↗</span></a></div>
  </article>
 </section>
@@ -117,15 +117,19 @@
    const range = frame.querySelector('.compare-range');
    const reveal = frame.querySelector('.compare-reveal');
    const divider = frame.querySelector('.compare-divider');
+   const sizeRevealImage = () => { const image = reveal.querySelector('img'); if (image) image.style.width = frame.clientWidth+'px'; };
    const update = value => {
      const pct = Math.max(0,Math.min(100,Number(value)));
      reveal.style.width = pct+'%'; divider.style.left = pct+'%'; range.value = String(pct);
+     sizeRevealImage();
    };
    range.addEventListener('input', () => update(range.value));
    const pointer = e => {const r=frame.getBoundingClientRect();update((e.clientX-r.left)/r.width*100);};
    frame.addEventListener('pointerdown',e=>{frame.setPointerCapture?.(e.pointerId);pointer(e);});
    frame.addEventListener('pointermove',e=>{if(e.buttons || e.pressure>0)pointer(e);});
    update(range.value);
+   if ('ResizeObserver' in window) new ResizeObserver(sizeRevealImage).observe(frame);
+   else window.addEventListener('resize', sizeRevealImage, {passive:true});
  });
  if (!reduced && 'IntersectionObserver' in window) {
    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
